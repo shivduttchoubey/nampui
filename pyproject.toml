@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nmapui"
+version = "3.0.0"
+description = "A modern, learnable GUI for nmap — scan profiles, vuln highlighting, scan diff, a built-in flag explainer, and guided lessons."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Your Name", email = "you@example.com" }]
+keywords = ["nmap", "network", "scanner", "security", "gui", "tkinter", "learning"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: System :: Networking",
+    "Topic :: Security",
+    "Environment :: X11 Applications",
+    "Intended Audience :: System Administrators",
+    "Intended Audience :: Education",
+]
+requires-python = ">=3.9"
+# No third-party runtime deps — tkinter is stdlib, nmap is a system binary.
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+nmapui = "nmapui.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/yourname/nmapui"
+Issues   = "https://github.com/yourname/nmapui/issues"
+Changelog = "https://github.com/yourname/nmapui/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["nmapui*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
